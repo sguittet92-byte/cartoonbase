@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cartoon Base</title>
+<meta name="description" content="Tous les jeux cartoon de Stephen, à lancer directement dans le navigateur.">
+<meta name="theme-color" content="#ffcb2e">
+<link rel="icon" href="icone.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="planche">
+  <header class="entete">
+    <h1>Cartoon Base</h1>
+    <p class="bulle">Choisis une case, le jeu se lance.</p>
+  </header>
+  <main id="liste"></main>
+  <noscript>Active JavaScript pour voir les jeux et y jouer.</noscript>
+</div>
+<script src="jeux.js"></script>
+<script>
+const liste = document.getElementById("liste");
+const el = (nom, classe, texte) => {
+  const e = document.createElement(nom);
+  if (classe) e.className = classe;
+  if (texte) e.textContent = texte;
+  return e;
+};
+// Deux cases par bande ; un nombre impair donne une dernière case pleine largeur.
+for (let i = 0; i < JEUX.length; i += 2) {
+  const paire = JEUX.slice(i, i + 2), inverse = (i / 2) % 2 === 1;
+  const bande = el("ul", "bande" + (inverse ? " inverse" : ""));
+  paire.forEach((jeu, k) => {
+    const li = el("li", (k === 1) === inverse ? "large" : "");
+    const a = el("a", "case" + (paire.length < 2 ? "" : k ? " droite" : " gauche"));
+    a.href = "jouer.html?jeu=" + encodeURIComponent(jeu.id);
+    const vue = el("div", "vue"), img = el("img");
+    img.src = "images/" + jeu.id + ".jpg";
+    img.alt = "";
+    vue.append(img);
+    const legende = el("div", "legende");
+    legende.append(el("h2", "", jeu.titre), el("p", "", jeu.texte));
+    if (jeu.attention) legende.append(el("p", "attention", jeu.attention));
+    a.append(vue, legende);
+    li.append(a);
+    bande.append(li);
+  });
+  liste.append(bande);
+}
+</script>
+</body>
+</html>

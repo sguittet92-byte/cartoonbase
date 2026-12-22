@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Cartoon Base</title>
+<meta name="theme-color" content="#ffcb2e">
+<link rel="icon" href="icone.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="jeu">
+<header class="barre">
+  <a class="bouton" href="./">Tous les jeux</a>
+  <h1 id="titre"></h1>
+  <button class="bouton" id="plein" type="button">Plein écran</button>
+</header>
+<main class="ecran" id="ecran"><p class="attente" id="attente"></p></main>
+<script src="jeux.js"></script>
+<script>
+const jeu = JEUX.find(j => j.id === new URLSearchParams(location.search).get("jeu"));
+const attente = document.getElementById("attente"), ecran = document.getElementById("ecran"), plein = document.getElementById("plein");
+if (!jeu) {
+  attente.textContent = "Ce jeu n'existe pas. Clique sur « Tous les jeux » pour en choisir un.";
+  plein.hidden = true;
+} else {
+  document.title = jeu.titre + " | Cartoon Base";
+  document.getElementById("titre").textContent = jeu.titre;
+  attente.textContent = "Chargement de " + jeu.titre + "…";
+  const cadre = document.createElement("iframe");
+  cadre.title = jeu.titre;
+  cadre.allow = "fullscreen; gamepad; autoplay; keyboard-map";
+  cadre.style.opacity = 0;
+  cadre.onload = () => { cadre.style.opacity = 1; attente.remove(); cadre.focus(); };
+  cadre.src = "jeux/" + jeu.id + ".html";
+  ecran.append(cadre);
+  plein.hidden = !document.fullscreenEnabled;
+  plein.onclick = async () => { try { await ecran.requestFullscreen(); } catch {} cadre.focus(); };
+}
+</script>
+</body>
+</html>
