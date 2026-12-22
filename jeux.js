@@ -14,5 +14,9 @@ const JEUX = [
     texte: "Un livreur, un colis et une tour à grimper." },
   { id: "cassette-7", titre: "Cassette 7",
     texte: "Celui-là fait peur : une maison vue au caméscope.",
-    attention: "Cris, sursauts et images clignotantes : déconseillé en cas d'épilepsie." }
+    attention: "Cris, sursauts et images clignotantes : déconseillé en cas d'épilepsie." },
+  { id: "ranique", titre: "RANIQUE",
+    texte: "Un petit rat, une grande pizzeria et zéro hygiène. Fais des bêtises devant les clients." },
+  { id: "prof-en-petard", titre: "PROF EN PÉTARD",
+    texte: "Mets le bazar en classe dès que le prof a le dos tourné, puis prends un air innocent." }
 ];
