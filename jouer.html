@@ -19,6 +19,20 @@
 <script>
 const jeu = JEUX.find(j => j.id === new URLSearchParams(location.search).get("jeu"));
 const attente = document.getElementById("attente"), ecran = document.getElementById("ecran"), plein = document.getElementById("plein");
+async function charger(adresse) {
+  const rep = await fetch(adresse);
+  if (!rep.ok) throw new Error(rep.status);
+  const lecteur = rep.body.getReader(), morceaux = [];
+  let recu = 0;
+  for (;;) {
+    const { done, value } = await lecteur.read();
+    if (done) break;
+    morceaux.push(value);
+    recu += value.length;
+    attente.textContent = "Chargement de " + jeu.titre + "… " + (recu / 1e6).toFixed(0) + " Mo";
+  }
+  return new Blob(morceaux, { type: "text/html;charset=utf-8" });
+}
 if (!jeu) {
   attente.textContent = "Ce jeu n'existe pas. Clique sur « Tous les jeux » pour en choisir un.";
   plein.hidden = true;
@@ -31,8 +45,15 @@ if (!jeu) {
   cadre.allow = "fullscreen; gamepad; autoplay; keyboard-map";
   cadre.style.opacity = 0;
   cadre.onload = () => { cadre.style.opacity = 1; attente.remove(); cadre.focus(); };
-  cadre.src = "jeux/" + jeu.id + ".html";
-  ecran.append(cadre);
+  if (!location.hostname.endsWith(".web.app")) {
+    cadre.src = "jeux/" + jeu.id + ".html";
+    ecran.append(cadre);
+  } else {
+    // Sur Firebase, les gros fichiers des jeux viennent de GitHub Pages pour ne pas vider le quota gratuit.
+    charger("https://sguittet92-byte.github.io/cartoonbase/jeux/" + jeu.id + ".html")
+      .then(page => { cadre.src = URL.createObjectURL(page); ecran.append(cadre); })
+      .catch(() => { attente.textContent = "Le jeu n'a pas pu se charger. Vérifie ta connexion, puis recharge la page."; });
+  }
   plein.hidden = !document.fullscreenEnabled;
   plein.onclick = async () => { try { await ecran.requestFullscreen(); } catch {} cadre.focus(); };
 }
