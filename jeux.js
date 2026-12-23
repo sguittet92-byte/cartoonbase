@@ -24,5 +24,11 @@ const JEUX = [
   { id: "hard-delivery", titre: "HARD DELIVERY",
     texte: "Livre des pizzas en scooter, du voisin d'en face jusqu'au 100e étage." },
   { id: "super-nul", titre: "SUPER NUL",
-    texte: "Un héros raté, des pouvoirs périmés et une ville à sauver quand même." }
+    texte: "Un héros raté, des pouvoirs périmés et une ville à sauver quand même." },
+  { id: "colo-catastrophe", titre: "Colo Catastrophe",
+    texte: "Vingt gamins, un dos : ramène tout le monde sans faire tomber la tour. Jouable à deux." },
+  { id: "zoo-bidon", titre: "ZOO BIDON",
+    texte: "Les animaux sont en vacances, pas toi : enfile leur costume. Jouable à deux." },
+  { id: "gros-dodo", titre: "Gros Dodo",
+    texte: "Un dragon dort au milieu du village : fais taire tout ce qui fait du bruit. Jouable à deux." }
 ];
