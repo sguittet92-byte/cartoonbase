@@ -18,5 +18,11 @@ const JEUX = [
   { id: "ranique", titre: "RANIQUE",
     texte: "Un petit rat, une grande pizzeria et zéro hygiène. Fais des bêtises devant les clients." },
   { id: "prof-en-petard", titre: "PROF EN PÉTARD",
-    texte: "Mets le bazar en classe dès que le prof a le dos tourné, puis prends un air innocent." }
+    texte: "Mets le bazar en classe dès que le prof a le dos tourné, puis prends un air innocent." },
+  { id: "aerostyle", titre: "AEROSTYLE",
+    texte: "Une cabane, une piste en herbe et une chèvre : fais-en un vrai aéroport." },
+  { id: "hard-delivery", titre: "HARD DELIVERY",
+    texte: "Livre des pizzas en scooter, du voisin d'en face jusqu'au 100e étage." },
+  { id: "super-nul", titre: "SUPER NUL",
+    texte: "Un héros raté, des pouvoirs périmés et une ville à sauver quand même." }
 ];
