@@ -30,5 +30,7 @@ const JEUX = [
   { id: "zoo-bidon", titre: "ZOO BIDON",
     texte: "Les animaux sont en vacances, pas toi : enfile leur costume. Jouable à deux." },
   { id: "gros-dodo", titre: "Gros Dodo",
-    texte: "Un dragon dort au milieu du village : fais taire tout ce qui fait du bruit. Jouable à deux." }
+    texte: "Un dragon dort au milieu du village : fais taire tout ce qui fait du bruit. Jouable à deux." },
+  { id: "chut-le-maire-dort", titre: "Chut, le maire dort",
+    texte: "Porte-le, bouge ses bras, et que personne ne remarque rien ! Jouable à deux." }
 ];
